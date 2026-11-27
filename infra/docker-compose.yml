@@ -1,3 +1,5 @@
+# Values written as ${NAME:-value} fall back to a DEV DEFAULT. Local use only.
+# Set real values in a .env file (see .env.example at the repo root).
 version: '3.9'
 
 services:
@@ -9,7 +11,7 @@ services:
     environment:
       POSTGRES_DB: sms_db
       POSTGRES_USER: sms_user
-      POSTGRES_PASSWORD: sms_password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sms_password}
     ports:
       - '5432:5432'
     volumes:
@@ -49,9 +51,12 @@ services:
     container_name: sms_backend
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql+asyncpg://sms_user:sms_password@postgres:5432/sms_db
+      DATABASE_URL: postgresql+asyncpg://sms_user:${POSTGRES_PASSWORD:-sms_password}@postgres:5432/sms_db
       REDIS_URL: redis://redis:6379/0
       ENABLE_METRICS: "true"
+      SECRET_KEY: ${SECRET_KEY:-dev-only-secret-change-me}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@sms.edu}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@2026}
       FRONTEND_URL: http://localhost:5173
     ports:
       - '8000:8000'
@@ -116,7 +121,7 @@ services:
       - '3000:3000'
     environment:
       GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: sms_grafana_2026
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-sms_grafana_2026}
       GF_USERS_ALLOW_SIGN_UP: 'false'
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/sms-dashboard.json
     volumes:

@@ -1,10 +1,12 @@
+# Values written as ${NAME:-value} fall back to a DEV DEFAULT. Local use only.
+# Set real values in a .env file (see .env.example at the repo root).
 services:
   postgres:
     image: postgres:15-alpine
     environment:
       POSTGRES_DB: five_star_a
       POSTGRES_USER: user
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
     ports:
       - "5432:5432"
     volumes:
@@ -32,9 +34,9 @@ services:
       context: ./five_star_a
       dockerfile: backend/Dockerfile
     environment:
-      DATABASE_URL: postgresql://user:password@postgres:5432/five_star_a
+      DATABASE_URL: postgresql://user:${POSTGRES_PASSWORD:-password}@postgres:5432/five_star_a
       REDIS_URL: redis://redis:6379/0
-      SECRET_KEY: change-me-in-production
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
       DEBUG: "false"
       FRONTEND_URL: http://localhost:80
     ports:
@@ -79,7 +81,7 @@ services:
       - "3000:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
       GF_USERS_ALLOW_SIGN_UP: "false"
       GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/tms-dashboard.json
     volumes:

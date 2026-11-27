@@ -1,3 +1,5 @@
+# Values written as ${NAME:-value} fall back to a DEV DEFAULT. Local use only.
+# Set real values in a .env file (see .env.example at the repo root).
 version: '3.9'
 
 services:
@@ -6,9 +8,12 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql+asyncpg://sms_user:sms_password@postgres:5432/fastapi_sms
+      - DATABASE_URL=postgresql+asyncpg://sms_user:${POSTGRES_PASSWORD:-sms_password}@postgres:5432/fastapi_sms
       - REDIS_URL=redis://redis:6379/0
       - ENABLE_METRICS=true
+      - SECRET_KEY=${SECRET_KEY:-dev-only-secret-change-me}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-admin@sms.edu}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-Admin@2026}
     depends_on:
       postgres:
         condition: service_healthy
@@ -19,7 +24,7 @@ services:
     image: postgres:16-alpine
     environment:
       - POSTGRES_USER=sms_user
-      - POSTGRES_PASSWORD=sms_password
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-sms_password}
       - POSTGRES_DB=fastapi_sms
     ports:
       - "5433:5432"
@@ -52,6 +57,6 @@ services:
       - "3002:3000"
     environment:
       - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
     depends_on:
       - prometheus
