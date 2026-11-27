@@ -37,3 +37,14 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+# Local data, uploads and run artifacts
+*.db
+*.pdf
+PDFs/
+TA_EVIDENCE_FILES/
+**/static/avatars/
+**/uploads/attachments/
+.run_pids/
+.coverage
+git_log.txt
