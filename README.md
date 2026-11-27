@@ -42,7 +42,7 @@ The backend has routes for:
 - Accounts, password reset and roles
 - Projects, tasks with status transitions, bulk operations, comments and attachments
 - Friends, team chat and notifications
-- Focus sessions, analytics, search, saved views and data export
+- Focus sessions, analytics, search, alternative task views, a dashboard summary and data export
 - Integrations, including Spotify (needs your own API credentials)
 
 `task-manager/5A_Search/` is a separate React search page that queries public web APIs from the browser.

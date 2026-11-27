@@ -35,6 +35,6 @@ This Code of Conduct applies both within project spaces and in public spaces whe
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project maintainers at `security@r-and-python.example.com`.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the project maintainers through GitHub.
 
 All complaints will be reviewed and investigated promptly and fairly.
